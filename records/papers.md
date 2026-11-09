@@ -2,6 +2,32 @@
 
 默认按发布日期由新到旧排列。
 
+## 2026-11-03｜From Promise to Peril: generative artificial intelligence's potential to deepen educational inequalities in geographically diverse contexts
+
+- 类型：文献
+- 来源：Artificial Intelligence in Education
+- 地区：其他
+- 链接：https://doi.org/10.1108/aiie-07-2025-0199
+- 方向：AI+教育、学生素养、教学改革、过程性评价、教育数字化、教育治理
+- 关键词：生成式人工智能、教育公平、数字鸿沟、乡村教育、表现性使用、评价框架、区域教育
+
+研究以数字鸿沟理论梳理29篇区域、偏远和乡村教育中的生成式AI研究，发现设备和技能接入是必要条件但不足以带来公平参与；持续使用还依赖时间、教学框架和机构支持，动机接入研究明显不足。作者警告，生成式AI可能产出看似完整却掩盖浅层理解的作品，形成新的“表现性使用”鸿沟，学校需建立能区分真实理解与表面产出的评价框架。
+
+**内部使用：** 可用于区域项目和产品价值说明：AI教育不能只比较设备、账号或使用率，乐途智学应以真实任务、学习过程、作品解释和教师判断识别“会用但未学会”，并关注乡村学校的持续支持。
+
+## 2026-11-03｜Reimagining adolescent education with ephegogy: generative AI and active learning in practice
+
+- 类型：文献
+- 来源：Artificial Intelligence in Education
+- 地区：其他
+- 链接：https://doi.org/10.1108/aiie-06-2025-0126
+- 方向：AI+教育、学生素养、教学改革、过程性评价
+- 关键词：青少年教育、生成式人工智能、主动学习、学生作者声音、过程评价、人机共创、中学教育
+
+论文提出面向AI增强社会的中学生教育理论“ephegogy”，融合建构主义、联通主义和生成主义，强调通过渐进沉浸、学习契约、资源自主和伦理使用培养青少年的自主性与作者性。在一项小规模课堂试点中，研究者结合学生反思、学习调查和“学生作者声音”量规，尝试以修改过程、元认知反思和人机共创证据评价学习，而不是依赖AI检测工具。
+
+**内部使用：** 可支撑AI项目式学习和学生评价设计：乐途智学可记录学习契约、人机分工、修改轨迹、作者声音和学生反思，以过程证据判断学生是否真正主导学习，而非依赖AI检测或只看成品。
+
 ## 2026-10-28｜A Landscape Review of Artificial Intelligence (AI)-Enabled Teacher Professional Development at Scale
 
 - 类型：文献
