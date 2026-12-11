@@ -30,21 +30,51 @@ const App = (() => {
   }
 
   function shell(title, subtitle) {
+    document.body.classList.add("app-shell");
+    if (!document.querySelector('link[rel="icon"]')) {
+      const icon = document.createElement("link");
+      icon.rel = "icon";
+      icon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d5f4f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Songti SC,serif' font-weight='700' fill='%23d9f99d'%3E%E4%B9%90%3C/text%3E%3C/svg%3E";
+      document.head.appendChild(icon);
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      const theme = document.createElement("meta");
+      theme.name = "theme-color";
+      theme.content = "#0b4d40";
+      document.head.appendChild(theme);
+    }
     document.body.insertAdjacentHTML("afterbegin", `
-      <header>
+      <header class="site-header">
         <div class="header-inner">
-          <div>
-            <h1>${esc(title)}</h1>
-            <p class="subtitle">${esc(subtitle)}</p>
+          <a class="brand-lockup" href="index.html" aria-label="返回知识库首页">
+            <span class="brand-mark" aria-hidden="true">乐</span>
+            <span class="brand-copy">
+              <span class="brand-eyebrow">Letu · AI Education Intelligence</span>
+              <h1>${esc(title)}</h1>
+              <p class="subtitle">${esc(subtitle)}</p>
+            </span>
+          </a>
+          <div class="header-meta" aria-label="资料库更新时间">
+            <span class="meta-label">LIVE INDEX</span>
+            <div class="updated" id="updated">正在读取更新状态</div>
           </div>
-          <div class="updated" id="updated"></div>
         </div>
       </header>
-      <nav class="topnav" aria-label="主导航">
+      <div class="nav-shell">
+        <nav class="topnav" aria-label="主导航">
+          <div class="wrap">
+            ${nav.map(([href, label]) => `<a class="${pageName() === href ? "active" : ""}" href="${href}"${pageName() === href ? ' aria-current="page"' : ''}>${label}</a>`).join("")}
+          </div>
+        </nav>
+      </div>
+    `);
+    document.body.insertAdjacentHTML("beforeend", `
+      <footer class="site-footer">
         <div class="wrap">
-          ${nav.map(([href, label]) => `<a class="${pageName() === href ? "active" : ""}" href="${href}">${label}</a>`).join("")}
+          <span>乐途智学 · AI+教育政策文献知识库</span>
+          <span>内部研究资料 · 来源可追溯 · 每周持续更新</span>
         </div>
-      </nav>
+      </footer>
     `);
   }
 
@@ -74,7 +104,7 @@ const App = (() => {
   function resourceCard(item) {
     const encoded = encodeURIComponent(item.url || item.title || "");
     return `
-      <article class="resource">
+      <article class="resource" data-type="${esc(item.type)}">
         <div class="resource-header">
           <div>
             <h3>${esc(item.title)}</h3>
@@ -103,11 +133,14 @@ const App = (() => {
     return `
       <article class="expert">
         <div class="expert-top">
-          <div>
-            <div class="expert-name">${esc(expert.name)}</div>
-            <div class="resource-count">${count} 条相关资料</div>
+          <div class="expert-identity">
+            <span class="expert-avatar" aria-hidden="true">${esc(String(expert.name || "专").slice(0, 1))}</span>
+            <div>
+              <div class="expert-name">${esc(expert.name)}</div>
+              <div class="resource-count">${count} 条相关资料</div>
+            </div>
           </div>
-          <a href="expert.html?id=${encodeURIComponent(expert.id || expert.name)}">进入专家页</a>
+          <a class="expert-link" href="expert.html?id=${encodeURIComponent(expert.id || expert.name)}">进入专家页 <span aria-hidden="true">→</span></a>
         </div>
         <p>${esc(expert.profile)}</p>
         <div class="tags">${tags(expert.focus)}</div>
@@ -120,7 +153,7 @@ const App = (() => {
   function expertResource(resource) {
     const encoded = encodeURIComponent(resource.url || resource.title || "");
     return `
-      <article class="resource">
+      <article class="resource" data-type="${esc(resource.kind || "资料")}">
         <div class="resource-header">
           <div>
             <h3>${esc(resource.title)}</h3>

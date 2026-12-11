@@ -21,7 +21,7 @@
         <h2>按用途进入</h2>
         <span class="hint">不要在首页翻长列表，先选工作场景</span>
       </div>
-      <div class="grid-2">
+      <div class="quick-grid">
         <a class="panel-link" href="policies.html">
           <strong>政策库</strong>
           <span>国家政策、课程标准、区域方案和政策解读。</span>
@@ -73,17 +73,18 @@
       App.setUpdated(data);
       const summary = data.summary || {};
       const statRows = [
-        ["资料总数", summary.total || 0],
-        ["政策", summary.policies || 0],
-        ["报道/解读", (summary.reports || 0) + (summary.policyInterpretations || 0)],
-        ["专家资料", summary.expertResources || 0],
-        ["最新日期", summary.latestDate || "-"]
+        ["资料总数", summary.total || 0, "Knowledge Archive"],
+        ["政策", summary.policies || 0, "Policy Files"],
+        ["报道 / 解读", (summary.reports || 0) + (summary.policyInterpretations || 0), "Briefings"],
+        ["专家资料", summary.expertResources || 0, "Expert Index"],
+        ["最新日期", summary.latestDate || "-", "Latest Update"]
       ];
-      document.querySelector("#stats").innerHTML = statRows.map(([label, value]) => `
-        <div class="card">
+      document.querySelector("#stats").innerHTML = statRows.map(([label, value, note]) => `
+        <article class="card stat-card">
+          <span class="stat-label">${App.esc(label)}</span>
           <strong>${App.esc(value)}</strong>
-          <span>${App.esc(label)}</span>
-        </div>
+          <span class="stat-note">${App.esc(note)}</span>
+        </article>
       `).join("");
 
       const strategy = data.strategy || {};
